@@ -1,6 +1,6 @@
 ---
 title: "Evaluating a RAG pipeline I built over my own research"
-date: 2026-12-21 09:00:00 -0500
+date: 2026-12-21 04:00:00 -0500
 categories: [Machine Learning, RAG]
 tags: [rag, llm, retrieval, anthropic, evaluation]
 math: true
