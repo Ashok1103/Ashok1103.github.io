@@ -32,7 +32,7 @@ I compared three retrieval methods: cosine similarity over sentence-transformer 
 | BM25 only | 0.486 | 0.714 |
 | **Hybrid** | **0.571** | **0.800** |
 
-Hybrid won outright, on every metric I checked, including the hardest test: of the five questions that genuinely need two different chunks, hybrid found both chunks in the top 3 for 60% of them, same as cosine alone, while BM25 alone only managed 40%.
+Hybrid scored highest on every metric, though its recall@1 lead over cosine is a single question out of 35. The clearer gain is at recall@3 and on the hardest test: of the five questions that genuinely need two different chunks, hybrid found both chunks in the top 3 for 60% of them, same as cosine alone, while BM25 alone only managed 40%.
 
 The result I didn't expect: on the medium-difficulty questions, the ones deliberately phrased differently from the paper's own wording, BM25 beat cosine (0.769 vs 0.538 recall@3). My intuition going in was that semantic embeddings should have the edge exactly when a question is paraphrased, since that's the whole pitch of embedding-based search over keyword matching. But the paper is short and jargon-dense. Even a "paraphrased" question about the $S_8$ tension still contains the literal string "$S_8$," "$\Omega_m$," or "$\sigma_8$," and those are distinctive enough that keyword matching does fine. With only 27 chunks, there isn't much room for the embedding model to show its advantage over the terms themselves doing the work. Hybrid still came out ahead overall by combining both signals, but it's a good reminder that embeddings aren't automatically better just because they're the more sophisticated tool.
 
@@ -58,7 +58,7 @@ That's a meaningfully different failure mode than hallucination. The model isn't
 
 ## What I took away from this
 
-The hybrid retrieval design wasn't a coin flip that happened to land well, it was the clear best performer across every metric I measured, including the specific multi-chunk case it was supposed to help with. That's a cleaner result than I expected from what started as a from-scratch side project.
+The hybrid retrieval design wasn't a coin flip that happened to land well, it scored highest on every metric I measured, with the biggest gap at recall@3. That's a cleaner result than I expected from what started as a from-scratch side project.
 
 The more useful finding was the faithfulness breakdown. Zero hallucination sounds like a clean bill of health, but the real story is that even a working RAG pipeline with solid retrieval will sometimes let the generator connect dots that the retrieved context didn't connect for it. Measuring that required building a second evaluation layer on top of retrieval accuracy, not just trusting that "found the right chunk" means "gave the right answer for the right reason."
 
