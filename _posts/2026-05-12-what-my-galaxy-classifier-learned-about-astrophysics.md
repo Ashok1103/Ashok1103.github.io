@@ -10,9 +10,9 @@ types. It reached about 90% test accuracy (89.8% averaged over three training
 seeds) after training on 17,736 images. Then I asked it to show me *where* it 
 was looking when it made each decision. What it showed me turned out to be a 
 well-known problem in observational astronomy, one that has frustrated 
-researchers for decades. Its errors followed a pattern astronomers already 
-know well, and I found it by asking the model to show its attention, not by 
-looking for it. That surprised me, and I think it is worth writing about.
+researchers for decades. The errors followed a pattern astronomers already 
+know, and Grad-CAM is how I spotted it. That surprised me, and I think it is 
+worth writing about.
  
 ---
  
@@ -89,7 +89,7 @@ the disk. These are genuine features of edge-on disk galaxies. The problem is
 that at the resolution of the DECam Legacy Survey, those features look almost 
 identical to a smooth elliptical galaxy. Both show a concentrated oval of 
 light with no visible substructure. The difference is geometric: one is a 
-disk seen edge-on, the other is a pressure-supported sphere. But in a 256x256 
+disk seen edge-on, the other is a pressure-supported spheroid. But in a 256x256 
 pixel image, that distinction can disappear entirely.
  
 ![Misclassified examples, with edge-on-to-smooth confusions prioritised](/assets/img/posts/gradcam_wrong.png)
@@ -100,7 +100,7 @@ know it well. Without additional data such as spectroscopy (which reveals
 rotation velocity and confirms disk structure) or multi-wavelength imaging 
 (which separates dust lanes from stellar light), the ambiguity is real and 
 physical. My model, trained on RGB images alone, hit exactly this wall. Its 
-mistakes landed exactly where astronomers expect the ambiguity to be.
+mistakes landed right where astronomers expect the ambiguity to be.
  
 ---
  
@@ -112,11 +112,12 @@ rate of around 10% that concentrates in particular class pairs does not
 average out. It propagates into downstream science: galaxy evolution
 statistics, merger rate estimates, stellar mass functions.
  
-The fix is not a better CNN. It is better data. Incorporating near-infrared 
-imaging would reveal dust lanes invisible in optical RGB. Spectroscopic redshift 
-surveys provide velocity dispersion data that distinguishes disks from 
-ellipticals directly. The model is showing us what information is missing, 
-which is arguably more useful than a higher accuracy number on a clean benchmark.
+The fix is not a better CNN. It is better data. Near-infrared imaging sees 
+through much of the dust and exposes the stellar disk that dust lanes hide in 
+optical RGB. Resolved spectroscopy measures rotation directly, which 
+distinguishes disks from ellipticals. The model is showing us what information 
+is missing, which is arguably more useful than a higher accuracy number on a 
+clean benchmark.
  
 Here is the question I keep coming back to: if a model's misclassification 
 pattern lines up with a known physical ambiguity, what other physical limits 
