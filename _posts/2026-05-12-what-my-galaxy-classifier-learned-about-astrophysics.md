@@ -77,10 +77,12 @@ two-stage transfer learning.
 | Custom 4-block CNN | 422,179 | 87.8% |
 | ResNet-18 (fine-tuned) | 11,178,051 | 90.0% |
 
-At 90% accuracy, the ResNet-18 was misclassifying roughly 1 in 10 images. 
-When I applied Grad-CAM to the misclassified cases, a clear pattern emerged. 
-The model was not confused at random. It was systematically misclassifying a 
-specific type of galaxy: **edge-on disks** predicted as **smooth ellipticals**.
+At 90% accuracy, the ResNet-18 was misclassifying roughly 1 in 10 images. Most of the
+errors involved the Edge-on / Disturbed class. It was confused with spirals more often
+than with smooth galaxies, but the smooth confusions were the most revealing. When I
+applied Grad-CAM to those cases, a clear pattern emerged. The model was not confused at
+random. It was repeatedly misclassifying a specific type of galaxy: **edge-on disks**
+predicted as **smooth ellipticals**.
 
 Looking at the heatmaps for these cases, the model was doing something 
 reasonable. It was attending to the elongated central profile and the light 
